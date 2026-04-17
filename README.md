@@ -3,6 +3,43 @@
 This README is a simple learning guide for API design.
 It explains the ideas behind API design in plain language, then shows small code examples so the concepts feel concrete.
 
+<a id="top"></a>
+
+## Quick Navigation
+
+<a href="#1-what-is-an-api" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">API Basics</a>
+<a href="#2-what-is-api-design" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">API Design</a>
+<a href="#3-the-basic-parts-of-an-api-request" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Requests</a>
+<a href="#4-resources-and-endpoints" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Resources</a>
+<a href="#5-http-methods" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Methods</a>
+<a href="#7-request-and-response" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Response Flow</a>
+<a href="#8-status-codes" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Status Codes</a>
+<a href="#9-json-data" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">JSON</a>
+<a href="#10-designing-good-data-shapes" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Data Shapes</a>
+<a href="#11-naming-rules" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Naming</a>
+<a href="#12-creating-reading-updating-deleting" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">CRUD</a>
+<a href="#13-query-parameters" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Query Params</a>
+<a href="#14-filtering-sorting-and-pagination" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Filtering</a>
+<a href="#15-request-body" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Body</a>
+<a href="#16-validation" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Validation</a>
+<a href="#17-error-design" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Errors</a>
+<a href="#18-authentication-and-authorization" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Auth</a>
+<a href="#19-idempotency" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Idempotency</a>
+<a href="#20-versioning" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Versioning</a>
+<a href="#21-backward-compatibility" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Compatibility</a>
+<a href="#22-rate-limiting" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Rate Limits</a>
+<a href="#23-caching" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Caching</a>
+<a href="#24-consistency-rules" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Consistency</a>
+<a href="#25-a-small-example-api" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Example API</a>
+<a href="#26-example-in-javascript-using-fetch" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Fetch</a>
+<a href="#27-example-in-curl" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">cURL</a>
+<a href="#28-openapi-and-documentation" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">OpenAPI</a>
+<a href="#29-design-checklist" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Checklist</a>
+<a href="#30-common-mistakes" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Mistakes</a>
+<a href="#31-simple-mental-model" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Mental Model</a>
+<a href="#32-final-summary" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Summary</a>
+<a href="#33-short-practice-ideas" style="display:inline-block;padding:6px 12px;margin:4px 6px 4px 0;border:1px solid #999;border-radius:999px;text-decoration:none;">Practice</a>
+
 ---
 
 ## 1. What is an API?
